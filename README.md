@@ -6,6 +6,14 @@ OKX Crypto Hackathon（X Layer TapeOut Accelerate）参赛作品，可提交版�
 粘贴一个 X Layer 地址、交易哈希或链接，30 秒内出带证据的风险报告。
 纯前端、零后端、不连钱包、不签名、不发交易、不花钱。
 
+## 部署
+
+- 公开访问链接：https://waw666waw666.github.io/xlayer-shield/
+- 代码仓库：https://github.com/waw666waw666/xlayer-shield
+- 部署方式：GitHub Pages（main 分支、根目录），2026-12-02 09:20（北京时间）部署
+- 实测结果（2026-12-02 09:20，curl）：`/` 返回 HTTP 200（text/html，4169 字节，含 `<script src="app.js"></script>` 与 XLayer Shield 标题）；`/app.js` 返回 HTTP 200（33766 字节，与本地文件逐字节一致）；`/style.css` 返回 HTTP 200；Pages 构建状态 built（commit cf60046f2074）。
+- 部署文件：`index.html`、`app.js`、`style.css`、`README.md`（test.mjs 等开发文件未推）。
+
 ## 本地运行
 
 ```bash
