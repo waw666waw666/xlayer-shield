@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XLayer Shield — X Layer 链上风险预警</title>
+<meta name="description" content="XLayer Shield：粘贴 X Layer 地址、交易哈希或链接，直读 X Layer 公开 RPC 的链上事实，用公开规则给出可解释的风险报告。不连钱包，不签名，不花钱。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <h1>🛡 XLayer Shield</h1>
+    <p class="tagline">X Layer 钓鱼与风险地址实时预警 — 数据直读链上，规则全部公开</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" id="input-card">
+    <label for="query">粘贴 X Layer 地址、交易哈希或链接</label>
+    <div class="input-row">
+      <input id="query" type="text" spellcheck="false" autocomplete="off"
+        placeholder="例如 0x… 地址 / 0x… 交易哈希 / https://okx-…pages.dev/…">
+      <button id="check-btn" type="button">检查</button>
+    </div>
+    <div class="options">
+      <label class="check-opt">
+        <input type="checkbox" id="deep-trace">
+        深度溯源首次活动区块（较慢：二分查找约 20 次 RPC 调用，默认只查当前状态 + 近期授权）
+      </label>
+    </div>
+    <p class="hint">
+      只读查询：前端直连 X Layer 公开 RPC <code>https://rpc.xlayer.tech</code>（Chain ID 196），
+      不连钱包、不签名、不发交易、不花 Gas。检查结果可通过地址栏链接分享。
+    </p>
+    <div class="examples">
+      <span>试一试：</span>
+      <button type="button" class="ex-btn" data-q="https://okx-web3-tron-usdt-00000008.pages.dev/">已知钓鱼域名示例</button>
+      <button type="button" class="ex-btn" data-q="https://app-xlayer.com/">仿冒浏览器示例</button>
+      <button type="button" class="ex-btn" data-q="0x1e4a5963abfd975d8c9021ce480b42188849d41d">正常合约示例（USDT）</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="status-card">
+    <div id="status">正在查询链上数据…</div>
+    <div id="progress" class="progress"></div>
+  </section>
+
+  <section class="card hidden" id="result-card">
+    <div id="verdict"></div>
+    <div id="facts"></div>
+    <div id="rules"></div>
+    <div id="domain"></div>
+    <div id="actions"></div>
+    <div id="share"></div>
+  </section>
+
+  <section class="card" id="about-card">
+    <h2>这工具怎么判断风险</h2>
+    <p>没有黑盒模型，没有“AI 评分”。分数 = 100 分起步，逐条规则扣分，每项扣分都附链上证据与 OKX 浏览器链接，点开就能复核。</p>
+    <ul id="rule-list"></ul>
+    <h2>已知限制（诚实写在前面）</h2>
+    <ul>
+      <li>首次活动区块默认不做深度溯源（勾选后才查）；未溯源时“新部署合约”规则按“未知”处理，不扣分也不加分。</li>
+      <li>授权记录只查最近约 900 个区块内该地址作为授权方发出的 <code>Approval</code> 事件（公开 RPC 单次限 100 块）；更早的授权需到 OKX 浏览器核对。</li>
+      <li><code>permit</code> 是链下签名，链上只能看到它被使用后的 <code>TransferFrom</code>，本工具不声称能直接检出未使用的 permit 授权。</li>
+      <li>域名检查是启发式（品牌词组合、免费托管后缀等），不是黑名单：命中只说明“像钓鱼”，不等于定罪；没命中也不等于安全。</li>
+      <li>TapeOut 工厂 / 处理器合约地址尚待链上复核，复核前不在此显示。</li>
+    </ul>
+    <p class="fineprint">
+      XLayer Shield 是 OKX Crypto Hackathon（X Layer TapeOut Accelerate）的参赛作品骨架版本。
+      风险提示仅供参考，不构成投资建议；转账与授权前请务必通过官方渠道二次核对。
+    </p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span>XLayer Shield · 纯前端 · 数据来源：X Layer 公开 RPC + OKX 浏览器 · 规则见 <a href="README.md">README</a></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
