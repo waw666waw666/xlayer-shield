@@ -1,0 +1,100 @@
+:root {
+  --bg: #0d1117;
+  --card: #161b22;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --accent: #2f81f7;
+  --green: #3fb950;
+  --yellow: #d29922;
+  --red: #f85149;
+  --code-bg: #0d1117;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+.topbar { border-bottom: 1px solid var(--border); padding: 28px 0 18px; }
+.topbar h1 { margin: 0; font-size: 28px; }
+.tagline { color: var(--muted); margin: 6px 0 0; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 18px 0;
+}
+.hidden { display: none; }
+label { font-weight: 600; display: block; margin-bottom: 8px; }
+.input-row { display: flex; gap: 10px; }
+.input-row input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-bg);
+  color: var(--text);
+  font-size: 15px;
+  font-family: ui-monospace, monospace;
+  min-width: 0;
+}
+.input-row button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.input-row button:disabled { opacity: .55; cursor: wait; }
+.options { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.options label { font-weight: 400; display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.hint { color: var(--muted); font-size: 13.5px; }
+.hint code, code { background: var(--code-bg); padding: 1px 6px; border-radius: 5px; font-size: .92em; }
+.examples { margin-top: 10px; font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ex-btn {
+  background: none; border: 1px solid var(--border); color: var(--accent);
+  border-radius: 20px; padding: 4px 12px; cursor: pointer; font-size: 13px;
+}
+.ex-btn:hover { border-color: var(--accent); }
+#status { font-weight: 600; }
+.progress { color: var(--muted); font-size: 13.5px; margin-top: 6px; white-space: pre-wrap; word-break: break-all; }
+.verdict { border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.verdict.high { background: rgba(248, 81, 73, .14); border: 1px solid var(--red); }
+.verdict.medium { background: rgba(210, 153, 34, .13); border: 1px solid var(--yellow); }
+.verdict.low { background: rgba(63, 185, 80, .12); border: 1px solid var(--green); }
+.verdict h2 { margin: 0 0 4px; font-size: 22px; }
+.verdict .score { font-size: 15px; color: var(--muted); }
+.verdict .score b { color: var(--text); font-size: 20px; }
+h3 { margin: 22px 0 8px; font-size: 16px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+td.mono, .mono { font-family: ui-monospace, monospace; word-break: break-all; }
+.rule { border-left: 3px solid var(--border); padding: 10px 12px; margin: 10px 0; background: rgba(255,255,255,.02); }
+.rule.hit { border-left-color: var(--red); }
+.rule.info { border-left-color: var(--accent); }
+.rule.ok { border-left-color: var(--green); }
+.rule .rule-head { font-weight: 700; }
+.rule .rule-head .pts { float: right; color: var(--red); }
+.rule .rule-head .pts.zero { color: var(--muted); }
+.rule p { margin: 6px 0 0; font-size: 14px; }
+.rule .evidence { font-size: 13px; color: var(--muted); margin-top: 6px; word-break: break-all; }
+a { color: var(--accent); }
+.foot { color: var(--muted); font-size: 13px; padding: 10px 16px 30px; }
+.fineprint { color: var(--muted); font-size: 13px; }
+ul { padding-left: 20px; }
+li { margin: 6px 0; }
+#share input { width: 100%; padding: 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--code-bg); color: var(--text); font-family: ui-monospace, monospace; font-size: 13px; }
+.error { color: var(--red); }
+@media (max-width: 600px) {
+  .input-row { flex-direction: column; }
+  .input-row button { width: 100%; }
+}
